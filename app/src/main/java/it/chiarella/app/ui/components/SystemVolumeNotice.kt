@@ -119,7 +119,7 @@ internal fun SystemVolumeNotice(enabled: Boolean, onDisable: () -> Unit) {
             }
             Spacer(Modifier.height(18.dp))
             Text(
-                "Per ascoltare Chiarella come previsto, porta il volume multimediale al 100% e regola l'ascolto con i volumi dell'app.",
+                "Per ascoltare D Chiara come previsto, porta il volume multimediale al 100% e regola l'ascolto con i volumi dell'app.",
                 color = Palette.TextMuted, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(8.dp))

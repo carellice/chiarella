@@ -146,19 +146,19 @@ try {
     Step "Commit, tag e push"
     Run "git" @("add", "-A")
     Run "git" @("commit", "-q", "-m", "Versione $Version")
-    Run "git" @("tag", "-a", $tag, "-m", "Chiarella $Version")
+    Run "git" @("tag", "-a", $tag, "-m", "D Chiara $Version")
     Run "git" @("push", "-q", "origin", "main", "--follow-tags")
 
     Step "Pubblicazione della release su GitHub"
     $notesFile = Join-Path $env:TEMP "chiarella-notes-$Version.md"
     [IO.File]::WriteAllText($notesFile, $Notes, $utf8)
-    Run "gh" @("release", "create", $tag, $apk, $winZip, $webZip, "--title", "Chiarella $Version", "--notes-file", $notesFile)
+    Run "gh" @("release", "create", $tag, $apk, $winZip, $webZip, "--title", "D Chiara $Version", "--notes-file", $notesFile)
     Remove-Item $notesFile -ErrorAction SilentlyContinue
 } catch {
     Fail "$_"
 }
 
 Write-Host ""
-Write-Host "Fatto! Chiarella $Version è pubblicata:" -ForegroundColor Green
+Write-Host "Fatto! D Chiara $Version è pubblicata:" -ForegroundColor Green
 Write-Host "   https://github.com/carellice/chiarella/releases/tag/$tag"
 Write-Host "Le app installate la proporranno come aggiornamento al prossimo controllo."

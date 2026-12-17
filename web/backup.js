@@ -3,7 +3,7 @@
 // Formato condiviso con Android e Windows. La validazione non modifica i dati esistenti.
 const ChiarellaBackup = (() => {
   const MAX_BYTES = 2 * 1024 * 1024;
-  const fail = () => { throw new Error("Il file non è un backup Chiarella valido."); };
+  const fail = () => { throw new Error("Il file non è un backup D Chiara valido."); };
   const object = (v) => { if (!v || typeof v !== "object" || Array.isArray(v)) fail(); return v; };
   const text = (v, max, empty = false) => {
     if (typeof v !== "string" || v.length > max || (!empty && !v.trim())) fail();
@@ -32,7 +32,7 @@ const ChiarellaBackup = (() => {
     let root;
     try { root = object(JSON.parse(raw.replace(/^\uFEFF/, ""))); } catch { return fail(); }
     if (root.format !== "chiarella-backup") fail();
-    if (root.version !== 1) throw new Error("Versione del backup non supportata. Aggiorna Chiarella e riprova.");
+    if (root.version !== 1) throw new Error("Versione del backup non supportata. Aggiorna D Chiara e riprova.");
     const d = object(root.data);
     if (typeof d.onboardingDone !== "boolean" || !Number.isInteger(d.lastTimerMinutes) || d.lastTimerMinutes < 5 || d.lastTimerMinutes > 240) fail();
     return {

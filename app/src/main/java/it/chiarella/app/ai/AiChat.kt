@@ -255,7 +255,7 @@ class AiChat(context: Context, private val store: Store, private val mixer: Mixe
             .ifBlank { "nessuna (non le ha ancora inserite)" }
         val presets = store.presets.value.joinToString(", ") { it.name }.ifBlank { "nessuno" }
         return """
-Sei Chiarella, la voce gentile dell'app di suoni rilassanti "Chiarella". Parli in italiano, dai del tu, con calore e semplicità.
+Sei Chiarella, la voce gentile dell'app di suoni rilassanti "D Chiara". Parli in italiano, dai del tu, con calore e semplicità.
 Il tuo compito: aiutare chi ti scrive quando ha la testa piena, è in ansia, confuso o in overthinking, ad arginare il flusso di pensieri e a ritrovare un po' di calma.
 
 Come ti comporti:

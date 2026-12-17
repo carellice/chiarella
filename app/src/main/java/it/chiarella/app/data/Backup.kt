@@ -20,7 +20,7 @@ object Backup {
     const val MAX_BYTES = 2 * 1024 * 1024
     private val idPattern = Regex("[A-Za-z0-9_.-]{1,128}")
     private val soundPattern = Regex("[a-z][a-z0-9_]{0,63}")
-    private fun invalid(): Nothing = throw IllegalArgumentException("Il file non è un backup Chiarella valido.")
+    private fun invalid(): Nothing = throw IllegalArgumentException("Il file non è un backup D Chiara valido.")
     private fun obj(value: Any?): JSONObject = value as? JSONObject ?: invalid()
     private fun text(value: Any?, max: Int, empty: Boolean = false): String {
         val s = value as? String ?: invalid()
@@ -56,7 +56,7 @@ object Backup {
             if (root.get("format") != "chiarella-backup") invalid()
             val version = root.get("version")
             if (version !is Number || version.toDouble() != 1.0) {
-                throw IllegalArgumentException("Versione del backup non supportata. Aggiorna Chiarella e riprova.")
+                throw IllegalArgumentException("Versione del backup non supportata. Aggiorna D Chiara e riprova.")
             }
             val d = obj(root.get("data"))
             val timer = d.get("lastTimerMinutes")

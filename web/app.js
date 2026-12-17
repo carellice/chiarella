@@ -557,7 +557,7 @@ function updateMediaSession() {
   const preset = state.presets.find((p) => p.id === state.presetId);
   navigator.mediaSession.metadata = new MediaMetadata({
     title: preset ? preset.name : ids.map((id) => soundById[id].name).join(" · "),
-    artist: "Chiarella",
+    artist: "D Chiara",
     artwork: [{ src: "icon-512.png", sizes: "512x512", type: "image/png" }],
   });
   navigator.mediaSession.playbackState = state.playing ? "playing" : "paused";

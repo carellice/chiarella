@@ -141,7 +141,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
     val pages = remember {
         listOf(
             GuidePage(
-                "Benvenuto in Chiarella",
+                "Benvenuto in D Chiara",
                 "Suoni della natura registrati dal vero, da mescolare come preferisci per rilassarti, " +
                     "concentrarti o addormentarti. Ecco come funziona: ci vuole un minuto.",
                 emptyList(),
@@ -180,7 +180,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                 "Anche ad app chiusa",
                 "I suoni continuano a schermo spento. Dalla notifica controlli tutto e vedi il timer " +
                     "(su Android 16 anche nella barra di stato); con il widget parti dalla home. " +
-                    "Durante una chiamata o se scolleghi le cuffie, Chiarella si mette in pausa da sola.",
+                    "Durante una chiamata o se scolleghi le cuffie, D Chiara si mette in pausa da sola.",
                 listOf(sound("temporale").primary, sound("cascata").primary, Palette.Lavender),
             ) { ControlsArt() },
             GuidePage(
@@ -396,7 +396,7 @@ private fun WelcomeArt() {
     ) {
         Image(
             painter = painterResource(R.drawable.logo_white),
-            contentDescription = "Logo di Chiarella",
+            contentDescription = "Logo di D Chiara",
             modifier = Modifier
                 .width(190.dp)
                 .graphicsLayer {
@@ -751,7 +751,7 @@ private fun ControlsArt() {
                         Image(painterResource(R.drawable.logo_white), null, modifier = Modifier.size(14.dp))
                     }
                     Spacer(Modifier.width(8.dp))
-                    Text("Chiarella · ${formatCountdown(remaining)}", style = MaterialTheme.typography.labelSmall, color = Palette.TextMuted)
+                    Text("D Chiara · ${formatCountdown(remaining)}", style = MaterialTheme.typography.labelSmall, color = Palette.TextMuted)
                 }
                 Spacer(Modifier.height(8.dp))
                 Text("Notte serena", style = MaterialTheme.typography.titleSmall, color = Palette.Text)

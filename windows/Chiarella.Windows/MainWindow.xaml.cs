@@ -136,7 +136,7 @@ public sealed partial class MainWindow : Window
         var current = state is null ? "Controlla il volume del dispositivo."
             : state.Muted ? "Il dispositivo è in silenzioso."
             : $"Il volume del dispositivo è al {state.Percent}%.";
-        DeviceVolumeNotice.Message = current + " Per ascoltare Chiarella come previsto, portalo al 100% e regola l'ascolto con i volumi dell'app. " +
+        DeviceVolumeNotice.Message = current + " Per ascoltare D Chiara come previsto, portalo al 100% e regola l'ascolto con i volumi dell'app. " +
             (RaiseDeviceVolumeButton.Visibility == Visibility.Visible
                 ? "Se scegli di alzarlo, la modifica riguarda anche le altre app."
                 : "Puoi regolarlo dai comandi del dispositivo.");
@@ -714,7 +714,7 @@ public sealed partial class MainWindow : Window
                     SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary,
                     SuggestedFileName = $"Chiarella-backup-{DateTime.Now:yyyy-MM-dd}",
                 };
-                picker.FileTypeChoices.Add("Backup Chiarella", new List<string> { ".json" });
+                picker.FileTypeChoices.Add("Backup D Chiara", new List<string> { ".json" });
                 WinRT.Interop.InitializeWithWindow.Initialize(picker, window);
                 var file = await picker.PickSaveFileAsync();
                 if (file is null) return;

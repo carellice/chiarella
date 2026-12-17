@@ -15,7 +15,7 @@ public static class Backup
     private static readonly System.Text.RegularExpressions.Regex IdPattern = new(@"\A[A-Za-z0-9_.-]{1,128}\z");
     private static readonly System.Text.RegularExpressions.Regex SoundPattern = new(@"\A[a-z][a-z0-9_]{0,63}\z");
     private static readonly HashSet<string> Categories = ["FILM", "SERIE_TV", "VIDEOGIOCHI", "PROGRAMMARE", "LETTURA", "MUSICA", "SPORT", "NATURA", "ARTE", "FOTOGRAFIA", "CUCINA", "BENESSERE", "ALTRO"];
-    private static FormatException Invalid() => new("Il file non è un backup Chiarella valido.");
+    private static FormatException Invalid() => new("Il file non è un backup D Chiara valido.");
     private static JsonElement Object(JsonElement value) => value.ValueKind == JsonValueKind.Object ? value : throw Invalid();
     private static string Text(JsonElement value, int max, bool empty = false)
     {
@@ -61,7 +61,7 @@ public static class Backup
             var root = Object(json.RootElement);
             if (Text(root.GetProperty("format"), 100) != "chiarella-backup") throw Invalid();
             if (root.GetProperty("version").ValueKind != JsonValueKind.Number || root.GetProperty("version").GetDouble() != 1)
-                throw new FormatException("Versione del backup non supportata. Aggiorna Chiarella e riprova.");
+                throw new FormatException("Versione del backup non supportata. Aggiorna D Chiara e riprova.");
             var d = Object(root.GetProperty("data"));
             var timer = d.GetProperty("lastTimerMinutes");
             if (timer.ValueKind != JsonValueKind.Number || !timer.TryGetDouble(out var minutes) || minutes % 1 != 0 || minutes < 5 || minutes > 240) throw Invalid();

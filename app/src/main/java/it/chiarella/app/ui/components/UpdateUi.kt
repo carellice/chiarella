@@ -166,7 +166,7 @@ fun UpdateSheet(updater: Updater, state: UpdateState, onDismiss: () -> Unit) {
                         }
                         Spacer(Modifier.height(10.dp))
                         Text(
-                            "Android ti chiederà conferma. La prima volta ti chiederà anche di consentire a Chiarella " +
+                            "Android ti chiederà conferma. La prima volta ti chiederà anche di consentire a D Chiara " +
                                 "di installare app: attiva l'opzione, torna qui e tocca di nuovo «Installa».",
                             style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted,
                         )
